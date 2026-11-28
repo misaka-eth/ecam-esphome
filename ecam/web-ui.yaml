@@ -19,5 +19,8 @@ web_server:
   # web_server's page loads the UI from ecam_web instead of the stock frontend.
   js_url: /ecam.js
   css_url: ""
+  # No firmware upload on /update: web_server would add it as an OTA platform of its own, in plaintext
+  # and without a login unless web-ui-auth.yaml is used. Updates go through the encrypted esphome OTA.
+  ota: false
 
 ecam_web: {}
