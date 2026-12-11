@@ -65,8 +65,10 @@ It has no login by default, so anyone on the network can use the machine. To req
     files: [ecam/coffee-machine.yaml, ecam/web-ui.yaml, ecam/web-ui-auth.yaml]
 ```
 
-The login covers the page, the UI script, the API and the event stream. It is HTTP Basic over plain HTTP
-(the ESP has no TLS), so for anything beyond a trusted LAN put the device behind a reverse proxy with TLS.
+The login covers the page, the UI script, the API and the event stream. It is HTTP Digest, so the password
+itself does not cross the network, but the traffic is plain HTTP (the ESP has no TLS): for anything beyond a
+trusted LAN put the device behind a reverse proxy with TLS. The web UI turns off web_server's firmware
+upload (`/update`), so firmware updates only go through the encrypted ESPHome OTA, with or without the login.
 
 The UI is a React app in `webapp/`. `npm run build` there writes `components/ecam_web/ecam.js`, which the
 `ecam_web` component serves gzipped from flash; CI rebuilds it and fails if the committed file differs.
